@@ -1,0 +1,175 @@
+📌 Not: Fotoğraflarını photo1.jpg, photo2.jpg, … photo6.jpg şeklinde adlandırıp bu HTML dosyası ile aynı klasöre koymalısın.
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>💖 Bizim Hikayemiz 💖</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #ffe6f0;
+        margin: 0;
+        padding: 0;
+    }
+    #passwordScreen {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-color: #ffcce0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+    #passwordScreen input {
+        padding: 10px;
+        font-size: 18px;
+        margin-top: 10px;
+        border: 2px solid #ff99cc;
+        border-radius: 5px;
+    }
+    #passwordScreen button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        background-color: #ff66b2;
+        color: white;
+        border: none;
+        font-size: 18px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    img {
+        width: 80%;
+        max-width: 400px;
+        margin-top: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .buttons {
+        margin-top: 20px;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+    }
+    .evet {
+        background-color: #ff4d94;
+        color: white;
+    }
+    .hayir {
+        background-color: #999;
+        color: white;
+        position: relative;
+    }
+</style>
+</head>
+<body>
+
+<div id="passwordScreen">
+    <h2>💌 Lütfen şifreyi gir 💌</h2>
+    <input type="text" id="password" placeholder="Şifre">
+    <button onclick="checkPassword()">Giriş Yap</button>
+</div>
+
+<div id="content" style="display:none;">
+    <div id="photos">
+        <img id="mainPhoto" src="photo1.jpg" alt="">
+        <p id="caption">Sen benim en güzel tesadüfümsün 💖</p>
+    </div>
+    <div class="buttons">
+        <button class="btn evet" onclick="nextPhoto()">Evet</button>
+        <button class="btn hayir" id="hayirBtn" onmouseover="moveButton()">Hayır</button>
+    </div>
+</div>
+
+<script>
+    let captions = [
+        "Sen benim en güzel tesadüfümsün 💖",
+        "Sensizlik en zor sınavım oldu 💔",
+        "Gözlerin, bana huzurun tanımını öğretti ✨",
+        "Seninle her an, hayatımın en değerli anı 🌹",
+        "Kalbimin en güzel köşesi senin 💞",
+        "Affedilmenin mutluluğu tarif edilemez ❤️"
+    ];
+    let currentPhoto = 0;
+    let hayirClicks = 0;
+
+    function checkPassword(){
+        let pass = document.getElementById("password").value;
+        if(pass === "3/5"){
+            document.getElementById("passwordScreen").style.display = "none";
+            document.getElementById("content").style.display = "block";
+        } else {
+            alert("Yanlış şifre! 💔");
+        }
+    }
+
+    function moveButton(){
+        let hayirBtn = document.getElementById("hayirBtn");
+        hayirClicks++;
+        if(hayirClicks < 4){
+            let x = Math.random() * (window.innerWidth - hayirBtn.offsetWidth);
+            let y = Math.random() * (window.innerHeight - hayirBtn.offsetHeight);
+            hayirBtn.style.position = "absolute";
+            hayirBtn.style.left = x + "px";
+            hayirBtn.style.top = y + "px";
+        } else {
+            hayirBtn.style.display = "none";
+        }
+    }
+
+    function nextPhoto(){
+        currentPhoto++;
+        if(currentPhoto < captions.length){
+            document.getElementById("mainPhoto").src = "photo" + (currentPhoto+1) + ".jpg";
+            document.getElementById("caption").innerText = captions[currentPhoto];
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+---
+
+📌 Kullanım adımları:
+
+1. Fotoğraflarını sırayla yeniden adlandır:
+
+photo1.jpg
+
+photo2.jpg
+
+photo3.jpg
+
+photo4.jpg
+
+photo5.jpg
+
+photo6.jpg
+
+
+
+2. Bu HTML dosyasını ve fotoğrafları aynı klasöre koy.
+
+
+3. GitHub’da Public repo aç → Upload files ile hepsini yükle.
+
+
+4. Settings → Pages kısmından siteyi aktif et.
+
+
+5. Linkini sevgiline gönder. Şifre: 3/5 ❤️
+
+
+
+
+
